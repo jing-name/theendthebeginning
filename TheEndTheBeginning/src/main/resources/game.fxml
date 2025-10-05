@@ -12,14 +12,15 @@
    </padding>
    
    <!-- Game Title -->
-   <Label text="⚔ The End The Beginning ⚔" textAlignment="CENTER" styleClass="title-label">
+<!--   <Label text="⚔ The End The Beginning ⚔" textAlignment="CENTER" styleClass="title-label">-->
+   <Label text="⚔ 开始与结束 ⚔" textAlignment="CENTER" styleClass="title-label">
       <font>
          <Font name="System Bold" size="28.0" />
       </font>
    </Label>
    
    <!-- Subtitle -->
-   <Label text="~ Dungeon Escape RPG ~" textAlignment="CENTER" style="-fx-text-fill: #cccccc; -fx-font-size: 16px; -fx-font-style: italic;">
+   <Label text="~ 地牢逃脱 ~" textAlignment="CENTER" style="-fx-text-fill: #cccccc; -fx-font-size: 16px; -fx-font-style: italic;">
       <VBox.margin>
          <Insets top="-10.0" bottom="10.0" />
       </VBox.margin>
@@ -28,9 +29,12 @@
    <!-- Main Game Display Area -->
    <ScrollPane prefHeight="400.0" prefWidth="760.0" fitToWidth="true" styleClass="game-scroll-pane">
       <content>
-         <TextArea fx:id="gameTextArea" editable="false" wrapText="true" styleClass="game-text-area"
+       <!--  <TextArea fx:id="gameTextArea" editable="false" wrapText="true" styleClass="game-text-area"
                    promptText="Welcome, brave adventurer! Your journey begins here..."
-                   prefRowCount="20" prefColumnCount="80" />
+                   prefRowCount="20" prefColumnCount="80" />-->
+            <TextArea fx:id="gameTextArea" editable="false" wrapText="true" styleClass="game-text-area"
+                     promptText="欢迎，勇敢的冒险者！你的旅程从这里开始..."
+                     prefRowCount="20" prefColumnCount="80" />
       </content>
    </ScrollPane>
    
@@ -40,15 +44,15 @@
          <Insets top="5.0" bottom="5.0" />
       </VBox.margin>
       
-      <Label text="📊 Player Stats:" styleClass="stat-label" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
+      <Label text="📊 角色状态:" styleClass="stat-label" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
       
       <Separator orientation="VERTICAL" />
       
       <HBox spacing="15.0">
-         <Label fx:id="healthLabel" text="❤ Health: 100" styleClass="health-stat" />
-         <Label fx:id="defenseLabel" text="🛡 Defense: 1" styleClass="stat-value" />
-         <Label fx:id="attackLabel" text="⚔ Attack: 1" styleClass="stat-value" />
-         <Label fx:id="levelLabel" text="📈 Level: 1" styleClass="stat-value" />
+         <Label fx:id="healthLabel" text="❤ 生命值: 100" styleClass="health-stat" />
+         <Label fx:id="defenseLabel" text="🛡 防御力: 1" styleClass="stat-value" />
+         <Label fx:id="attackLabel" text="⚔ 攻击力: 1" styleClass="stat-value" />
+         <Label fx:id="levelLabel" text="📈 等级: 1" styleClass="stat-value" />
       </HBox>
    </HBox>
    
@@ -58,10 +62,10 @@
          <Insets top="5.0" />
       </VBox.margin>
       
-      <Label text="💬 Your Command:" styleClass="stat-label" />
+      <Label text="💬 你要执行的任务:" styleClass="stat-label" />
       <TextField fx:id="inputField" prefWidth="500.0" styleClass="game-input"
-                 promptText="Enter your choice or command here..." />
-      <Button fx:id="submitButton" onAction="#handleSubmit" text="➤ Submit" styleClass="submit-button" />
+                 promptText="在此输入您的选择或命令..." />
+      <Button fx:id="submitButton" onAction="#handleSubmit" text="➤ 执行" styleClass="submit-button" />
    </HBox>
    
    <!-- Control Buttons -->
@@ -70,21 +74,21 @@
          <Insets top="10.0" />
       </VBox.margin>
       
-      <Button fx:id="startButton" onAction="#handleStart" text="🎮 Start New Game" styleClass="start-button">
+      <Button fx:id="startButton" onAction="#handleStart" text="🎮 开始游戏" styleClass="start-button">
          <tooltip>
-            <Tooltip text="Begin a fresh adventure in the dungeon" />
+            <Tooltip text="开始地牢中的全新冒险" />
          </tooltip>
       </Button>
       
-      <Button fx:id="statsButton" onAction="#handleStats" text="📋 View Stats" styleClass="stats-button">
+      <Button fx:id="statsButton" onAction="#handleStats" text="📋 查看状态" styleClass="stats-button">
          <tooltip>
-            <Tooltip text="Display detailed character information" />
+            <Tooltip text="显示详细的角色信息" />
          </tooltip>
       </Button>
       
-      <Button fx:id="resetButton" onAction="#handleReset" text="🔄 Reset Game" styleClass="reset-button">
+      <Button fx:id="resetButton" onAction="#handleReset" text="🔄 重置游戏" styleClass="reset-button">
          <tooltip>
-            <Tooltip text="Reset the game to starting conditions" />
+            <Tooltip text="将游戏重置为初始状态" />
          </tooltip>
       </Button>
    </HBox>
@@ -96,7 +100,8 @@
       </VBox.margin>
       
       <Separator prefWidth="100.0" />
-      <Label text="v2.0 | Created by Abdul Fornah | JavaFX RPG" 
+<!--      <Label text="v2.0 | Created by Abdul Fornah | JavaFX RPG" -->
+      <Label text="v2.1 | 创建者：Abdul Fornah | JavaFX RPG  | 翻译：风雨境 | 2025年10月5日"
              style="-fx-text-fill: #888888; -fx-font-size: 11px; -fx-font-style: italic;" />
       <Separator prefWidth="100.0" />
    </HBox>

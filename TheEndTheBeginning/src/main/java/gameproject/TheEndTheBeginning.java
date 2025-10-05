@@ -9,7 +9,7 @@ import javafx.stage.Stage;
 /**
  * "The End The Beginning" - Main Application Class
  * 
- * A dungeon escape RPG prototype featuring room exploration, turn-based combat,
+ * A 地牢逃脱 prototype featuring room exploration, turn-based combat,
  * item collection, and character progression. The game challenges players to
  * navigate through 10 levels of a mysterious dungeon, battling monsters and
  * collecting items to enhance their abilities.
@@ -74,7 +74,8 @@ public class TheEndTheBeginning extends Application {
         Scene scene = new Scene(root, 900, 700);
         
         // WINDOW CONFIGURATION: Set up the main game window properties
-        primaryStage.setTitle("The End The Beginning - Dungeon Escape v3.0");
+//        primaryStage.setTitle("The End The Beginning - Dungeon Escape v3.0");
+        primaryStage.setTitle("终结与开始");
         primaryStage.setScene(scene);
         primaryStage.setResizable(true);  // Allow players to resize for comfort
         primaryStage.setMinWidth(800);    // Set minimum dimensions
@@ -86,7 +87,8 @@ public class TheEndTheBeginning extends Application {
                 getClass().getResourceAsStream("/icons/game-icon.png"));
             primaryStage.getIcons().add(icon);
         } catch (Exception e) {
-            System.out.println("Could not load icon: " + e.getMessage());
+//            System.out.println("Could not load icon: " + e.getMessage());
+            System.out.println("无法加载到图标: " + e.getMessage());
         }
         
         primaryStage.show(); // Display the window to the user
@@ -107,7 +109,7 @@ public class TheEndTheBeginning extends Application {
     
     // Legacy text-based game code (kept for reference, but not used in JavaFX version)
     /*
-    // Display player stats in a clear, readable format.
+    // Display 角色状态 in a clear, readable format.
     public static void playerStats(int health, int defense, int attack, int level) {
         System.out.println();
         System.out.println("=== Player Stats ===");

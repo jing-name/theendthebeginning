@@ -7,8 +7,10 @@
     <groupId>gameproject</groupId>
     <artifactId>theendthebeginning</artifactId>
     <version>3.0.0</version>
-    <name>The End The Beginning - Dungeon Escape</name>
-    <description>An immersive 50-level dungeon escape game with JavaFX</description>
+<!--    <name>The End The Beginning - Dungeon Escape</name>-->
+    <name>开始与结束 - 地牢探索</name>
+<!--    <description>An immersive 50-level dungeon escape game with JavaFX</description>-->
+    <description>一个使用JavaFX开发的 50 层的地牢探索游戏</description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

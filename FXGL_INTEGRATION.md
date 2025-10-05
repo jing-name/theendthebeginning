@@ -79,7 +79,7 @@ public class MyFXGLGame extends GameApplication {
     protected void initSettings(GameSettings settings) {
         settings.setWidth(900);
         settings.setHeight(700);
-        settings.setTitle("The End The Beginning");
+        settings.setTitle("终结与开端");
         settings.setVersion("3.0");
     }
     

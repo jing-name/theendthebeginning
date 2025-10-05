@@ -75,26 +75,26 @@ public class MainControllerNew implements Initializable {
     
     private void displayWelcomeMessage() {
         appendToGameText("═══════════════════════════════════════════════════════════\n");
-        appendToGameText("    ⚔️  THE END THE BEGINNING - DUNGEON ESCAPE v3.0  ⚔️\n");
+        appendToGameText("    ⚔️  终结与开端 - 地牢逃脱 v3.0  ⚔️\n");
         appendToGameText("═══════════════════════════════════════════════════════════\n\n");
         
-        appendToGameText("Welcome, brave soul, to the depths of mystery and danger...\n\n");
+        appendToGameText("欢迎你，勇敢的冒险者，来到这片神秘与危险的地牢...\n\n");
         
-        appendToGameText("🏰 You find yourself at the entrance of an ancient dungeon\n");
-        appendToGameText("💀 Legends speak of treasures and terrors within\n");
-        appendToGameText("🗝️ Only the cunning and strong may find their way to freedom\n\n");
+        appendToGameText("🏰 你发现自己置身于一座古老地牢的入口处\n");
+        appendToGameText("💀 传说中这里藏着宝藏和恶魔\n");
+        appendToGameText("🗝️ 只有聪明且强大的人才能找到通往自由的道路\n\n");
         
-        appendToGameText("═══ FEATURES ═══\n");
-        appendToGameText("• Choose your character class (Warrior, Mage, Rogue)\n");
-        appendToGameText("• Collect powerful items and equipment\n");
-        appendToGameText("• Face challenging monsters with unique abilities\n");
-        appendToGameText("• Progress through 50 levels to escape\n");
-        appendToGameText("• Save and load your progress\n");
-        appendToGameText("• Unlock achievements and track your progress\n\n");
+        appendToGameText("═══ 主要功能 ═══\n");
+        appendToGameText("• 选择你的角色职业（战士、法师、盗贼）\n");
+        appendToGameText("• 收集强大的物品和装备\n");
+        appendToGameText("• 调整各种特殊怪物\n");
+        appendToGameText("• 共计五十个关卡\n");
+        appendToGameText("• 保存和加载你的挑战\n");
+        appendToGameText("• 解锁成就并查看你的进度\n\n");
         
-        appendToGameText("🎮 Click 'Start New Game' when you're ready to begin!\n");
-        appendToGameText("📋 Use 'View Stats' anytime to check your progress\n");
-        appendToGameText("💾 Your progress is automatically saved!\n\n");
+        appendToGameText("🎮 准备开始时请点击\"开始新游戏\"！\n");
+        appendToGameText("📋 使用\"查看统计\"来检查你的进度\n");
+        appendToGameText("💾 你的进度会自动保存！\n\n");
     }
     
     @FXML
@@ -118,11 +118,11 @@ public class MainControllerNew implements Initializable {
         if (isGameRunning && player != null) {
             appendToGameText("\n" + player.getDetailedStats() + "\n");
         } else {
-            appendToGameText("\n═══ Basic Stats ═══\n");
-            appendToGameText("Health: " + gameState.getHealth() + "\n");
-            appendToGameText("Defense: " + gameState.getDefense() + "\n");
-            appendToGameText("Attack: " + gameState.getAttack() + "\n");
-            appendToGameText("Level: " + gameState.getLevel() + "\n\n");
+            appendToGameText("\n═══ 基础状态 ═══\n");
+            appendToGameText("生命值: " + gameState.getHealth() + "\n");
+            appendToGameText("防御力: " + gameState.getDefense() + "\n");
+            appendToGameText("攻击力: " + gameState.getAttack() + "\n");
+            appendToGameText("等级: " + gameState.getLevel() + "\n\n");
         }
     }
     
@@ -137,22 +137,22 @@ public class MainControllerNew implements Initializable {
         isGameRunning = true;
         gameTextArea.clear();
         
-        appendToGameText("═══ BEGINNING YOUR ADVENTURE ═══\n\n");
+        appendToGameText("═══ 开始你的冒险之旅 ═══\n\n");
         
         // Check for existing save
         if (SaveManager.saveExists()) {
-            appendToGameText("💾 A saved game was found!\n");
-            appendToGameText("   Do you want to LOAD it or start a NEW game?\n");
-            appendToGameText("   Type LOAD or NEW: ");
+            appendToGameText("💾 当前有一个存档\n");
+            appendToGameText("   你想加载它还是开始新游戏?\n");
+            appendToGameText("   输入 ‘加载’ 或 ‘新’: ");
             waitingForInput = true;
             expectedInputType = "LOAD_OR_NEW";
             return;
         }
         
-        appendToGameText("🏰 The ancient dungeon looms before you...\n");
-        appendToGameText("🕰️ Your fate awaits within these cursed halls.\n\n");
-        
-        appendToGameText("🤔 Do you dare to enter the depths? (YES/NO): ");
+        appendToGameText("🏰 古老的地牢蔚然矗立在你面前...\n");
+        appendToGameText("🕰️ 你的命运在这些被诅咒的大厅中等待着你.\n\n");
+
+        appendToGameText("🤔 有胆子进去吗？ (YES/NO): ");
         waitingForInput = true;
         expectedInputType = "START_CONFIRMATION";
         updateUI();
@@ -163,28 +163,28 @@ public class MainControllerNew implements Initializable {
         
         switch (expectedInputType) {
             case "LOAD_OR_NEW" -> {
-                if (input.equalsIgnoreCase("LOAD") || input.equalsIgnoreCase("L")) {
+                if (input.equalsIgnoreCase("加载") || input.equalsIgnoreCase("L")) {
                     loadSavedGame();
-                } else if (input.equalsIgnoreCase("NEW") || input.equalsIgnoreCase("N")) {
-                    appendToGameText("\n🗑️ Starting fresh adventure (old save will be overwritten)...\n\n");
-                    appendToGameText("🏰 The ancient dungeon looms before you...\n");
-                    appendToGameText("🕰️ Your fate awaits within these cursed halls.\n\n");
-                    appendToGameText("🤔 Do you dare to enter the depths? (YES/NO): ");
+                } else if (input.equalsIgnoreCase("新") || input.equalsIgnoreCase("N")) {
+                    appendToGameText("\n🗑️ 开始新的冒险（旧存档将被覆盖）...\n\n");
+                    appendToGameText("🏰 古老的地牢蔚然矗立在你面前...\n");
+                    appendToGameText("🕰️ 你的命运在这些被诅咒的大厅中等待着你.\n\n");
+                    appendToGameText("🤔 有胆子进去吗？(Y/N): ");
                     waitingForInput = true;
                     expectedInputType = "START_CONFIRMATION";
                 } else {
-                    appendToGameText("Please enter LOAD or NEW: ");
+                    appendToGameText("请输入 LOAD or NEW: ");
                     waitingForInput = true;
                 }
             }
             case "START_CONFIRMATION" -> {
-                if (input.equalsIgnoreCase("YES") || input.equalsIgnoreCase("Y")) {
+                if (input.equalsIgnoreCase("YES") || input.equalsIgnoreCase("Y")|| input.equalsIgnoreCase("是")) {
                     askForPlayerClass();
-                } else if (input.equalsIgnoreCase("NO") || input.equalsIgnoreCase("N")) {
+                } else if (input.equalsIgnoreCase("NO") || input.equalsIgnoreCase("N")|| input.equalsIgnoreCase("否")) {
                     showCredits();
                     isGameRunning = false;
                 } else {
-                    appendToGameText("Please enter YES or NO: ");
+                    appendToGameText("请输入 YES or NO: ");
                     waitingForInput = true;
                 }
             }
@@ -202,15 +202,15 @@ public class MainControllerNew implements Initializable {
     }
     
     private void askForPlayerClass() {
-        appendToGameText("\n⚔️ Choose your adventurer class:\n\n");
-        appendToGameText("🛡️  1: WARRIOR - High health and defense, steady damage\n");
-        appendToGameText("   → Starting Stats: 120 HP, 15 ATK, 8 DEF\n\n");
+        appendToGameText("\n⚔️ 请选择你的冒险职业:\n\n");
+        appendToGameText("🛡️  1: 战士 - 高生命值和防御力，稳定伤害\n");
+        appendToGameText("   → 起始属性: 120 HP, 15 ATK, 8 DEF\n\n");
         
-        appendToGameText("🧙  2: MAGE - High attack power, learns quickly, fragile\n");
-        appendToGameText("   → Starting Stats: 80 HP, 25 ATK, 3 DEF (+20% EXP)\n\n");
+        appendToGameText("🧙  2: 法师 - 攻击力高、经验获取效率较高(+20% 经验值)，生命值于防御力较低\n");
+        appendToGameText("   → 起始属性: 80 HP, 25 ATK, 3 DEF (+20% EXP)\n\n");
         
-        appendToGameText("😏  3: ROGUE - Balanced stats, critical hit specialist\n");
-        appendToGameText("   → Starting Stats: 100 HP, 20 ATK, 5 DEF (+30% Crit)\n\n");
+        appendToGameText("😏  3: 盗贼 - 各项能力均衡，暴击率较高(+30% 暴击率)\n");
+        appendToGameText("   → 起始属性: 100 HP, 20 ATK, 5 DEF (+30% Crit)\n\n");
         
         appendToGameText("🎯 Enter 1, 2, or 3: ");
         waitingForInput = true;
@@ -225,21 +225,21 @@ public class MainControllerNew implements Initializable {
             switch (classChoice) {
                 case 1 -> {
                     chosenClass = main.model.player.PlayerClass.WARRIOR;
-                    appendToGameText("\n🛡️ You have chosen the path of the WARRIOR!\n");
-                    appendToGameText("Strong and resilient, you face danger with unwavering courage.\n");
+                    appendToGameText("\n🛡️ 你选择了战士!\n");
+                    appendToGameText("你具备坚韧的特性，能够以坚定不易的气度于面对危险.\n");
                 }
                 case 2 -> {
                     chosenClass = main.model.player.PlayerClass.MAGE;
-                    appendToGameText("\n🧙 You have chosen the path of the MAGE!\n");
-                    appendToGameText("Wielding arcane power, you bend reality to your will.\n");
+                    appendToGameText("\n🧙 你选择了法师!\n");
+                    appendToGameText("你可与运用神秘的力量，让牛顿掀开棺材板.\n");
                 }
                 case 3 -> {
                     chosenClass = main.model.player.PlayerClass.ROGUE;
-                    appendToGameText("\n😏 You have chosen the path of the ROGUE!\n");
-                    appendToGameText("Swift and cunning, you strike from the shadows.\n");
+                    appendToGameText("\n😏 你选择了盗贼!\n");
+                    appendToGameText("高机动性的你习惯了从角落发起袭击.\n");
                 }
                 default -> {
-                    appendToGameText("Please enter 1, 2, or 3: ");
+                    appendToGameText("请输入 1, 2, or 3: ");
                     waitingForInput = true;
                     return;
                 }
@@ -249,17 +249,17 @@ public class MainControllerNew implements Initializable {
             askForDifficulty();
             
         } catch (NumberFormatException e) {
-            appendToGameText("Please enter a valid number (1-3): ");
+            appendToGameText("请输入有效数字 (1-3): ");
             waitingForInput = true;
         }
     }
     
     private void askForDifficulty() {
-        appendToGameText("\n⚙️ Choose your difficulty level:\n\n");
-        appendToGameText("👍 1: EASY - Gentle introduction, more health and items\n");
-        appendToGameText("⚖️ 2: MEDIUM - Balanced challenge for most players\n");
-        appendToGameText("🔥 3: HARD - Tough encounters, limited resources\n");
-        appendToGameText("☠️ 4: DEATH - Only for the truly brave... or foolish\n\n");
+        appendToGameText("\n⚙️ 请选择你要挑战的难度:\n\n");
+        appendToGameText("👍 1: 简单 - 药品和物品数量提升，只能说开心就好。\n");
+        appendToGameText("⚖️ 2: 常规 - 正常难度，基本上是个人就能通过。\n");
+        appendToGameText("🔥 3: 困难 - 难度稍微有点提升了，资源产量降低。\n");
+        appendToGameText("☠️ 4: 地狱 - 不错的气魄，只有真正的勇者（或者sb）才敢挑战的难度。\n\n");
         appendToGameText("🎯 Enter 1-4: ");
         waitingForInput = true;
         expectedInputType = "DIFFICULTY";
@@ -272,24 +272,24 @@ public class MainControllerNew implements Initializable {
                 appendToGameText("\n⚙️ Difficulty set!\n");
                 askForPlayerName();
             } else {
-                appendToGameText("Please enter a number between 1-4: ");
+                appendToGameText("请输入有效数字 1-4: ");
                 waitingForInput = true;
             }
         } catch (NumberFormatException e) {
-            appendToGameText("Please enter a valid number (1-4): ");
+            appendToGameText("请输入有效数字 (1-4): ");
             waitingForInput = true;
         }
     }
     
     private void askForPlayerName() {
-        appendToGameText("\n📝 What name shall the bards sing of your deeds? ");
+        appendToGameText("\n📝 那些卖唱的想要打着你的名头去赚钱，所以你的名字是__? ");
         waitingForInput = true;
         expectedInputType = "PLAYER_NAME";
     }
     
     private void startGameplay() {
-        appendToGameText("\n🌙 You wake up in a cold, dark dungeon. The air tastes of iron and old candles.\n");
-        appendToGameText("💪 Hope you survive this ordeal, " + player.getName() + ". May fortune favor you.\n\n");
+        appendToGameText("\n🌙 你在一个又冷又黑的地牢里醒了，空气里全是铁锈和蜡烛的气息\n");
+        appendToGameText("💪 希望你能通过这个考验, " + player.getName() + "。 祝你好运。\n\n");
         
         // Sync player stats to legacy system for compatibility
         syncPlayerToGameState();
@@ -305,8 +305,8 @@ public class MainControllerNew implements Initializable {
         SaveManager.SaveData saveData = SaveManager.loadGame();
         
         if (saveData == null) {
-            appendToGameText("\n❌ Error loading save game. Starting new game...\n\n");
-            appendToGameText("🤔 Do you dare to enter the depths? (YES/NO): ");
+            appendToGameText("\n❌ 加载存档时出现异常，开始新游戏...\n\n");
+            appendToGameText("🤔 有胆子进去吗? (YES/NO): ");
             waitingForInput = true;
             expectedInputType = "START_CONFIRMATION";
             return;
@@ -338,23 +338,23 @@ public class MainControllerNew implements Initializable {
             gameState.setLevel(saveData.dungeonLevel);
             syncPlayerToGameState();
             
-            appendToGameText("\n✅ Game loaded successfully!\n");
+            appendToGameText("\n✅ 游戏加载成功!\n");
             appendToGameText("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n");
-            appendToGameText("📜 Welcome back, " + player.getName() + "!\n");
-            appendToGameText("🏰 You were at floor " + saveData.dungeonLevel + "\n");
-            appendToGameText("⭐ Character Level: " + saveData.level + "\n");
-            appendToGameText("❤️  Health: " + saveData.health + "/" + saveData.maxHealth + "\n");
+            appendToGameText("📜 欢迎回来, " + player.getName() + "!\n");
+            appendToGameText("🏰 你从楼层爬起 " + saveData.dungeonLevel + "\n");
+            appendToGameText("⭐ 当前人物等级: " + saveData.level + "\n");
+            appendToGameText("❤️  生命值: " + saveData.health + "/" + saveData.maxHealth + "\n");
             appendToGameText("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n");
             
             updateUI();
             continueGameplay();
             
         } catch (Exception e) {
-            appendToGameText("\n❌ Error restoring save data: " + e.getMessage() + "\n");
-            appendToGameText("Starting new game...\n\n");
+            appendToGameText("\n❌ 还原数据时出错: " + e.getMessage() + "\n");
+            appendToGameText("开始新游戏...\n\n");
             player = new player();
             gameState.resetGame();
-            appendToGameText("🤔 Do you dare to enter the depths? (YES/NO): ");
+            appendToGameText("🤔 有胆子进去吗? (YES/NO): ");
             waitingForInput = true;
             expectedInputType = "START_CONFIRMATION";
         }
@@ -383,24 +383,24 @@ public class MainControllerNew implements Initializable {
     
     private void continueGameplay() {
         if (gameState.getLevel() >= 50) {
-            appendToGameText("\n🎉 VICTORY! You have escaped the dungeon!\n");
-            appendToGameText("🏆 Congratulations, " + player.getName() + "! You are truly a hero!\n");
-            appendToGameText("⭐ You conquered all 50 floors! A legendary feat!\n\n");
+            appendToGameText("\n🎉 漂亮!你成功的逃出了这个鬼地方\n");
+            appendToGameText("🏆 恭喜, " + player.getName() + "! 你是个英雄!\n");
+            appendToGameText("⭐ 你征服了这五十层楼!真是一个具备传奇属性的壮举!\n\n");
             showCredits();
             isGameRunning = false;
             return;
         }
         
         if (player.getHealth() <= 0) {
-            appendToGameText("\n💀 GAME OVER! You have fallen in the depths.\n");
-            appendToGameText("⚰️ Your adventure ends here, " + player.getName() + "...\n\n");
+            appendToGameText("\n💀 游戏结束! 菜鸡，重开吧.\n");
+            appendToGameText("⚰️ 你的冒险到此结束, " + player.getName() + "...\n\n");
             showCredits();
             isGameRunning = false;
             return;
         }
         
-        appendToGameText("\n📍 Floor " + gameState.getLevel() + " :\n");
-        appendToGameText("🚪 Room " + gameState.getRoom() + " :\n\n");
+        appendToGameText("\n📍 楼层 " + gameState.getLevel() + " :\n");
+        appendToGameText("🚪 房间 " + gameState.getRoom() + " :\n\n");
         
         // Auto-save progress
         autoSave();
@@ -408,9 +408,9 @@ public class MainControllerNew implements Initializable {
         int gameEvent = (int) (Math.random() * 4);
         
         if (gameEvent != 3) {
-            appendToGameText("🤔 What do you want to do, " + player.getName() + "?\n");
-            appendToGameText(" 1: Search the room\n 2: Move to next room\n 3: Check stats\n 4: View inventory\n");
-            appendToGameText("Enter 1-4: ");
+            appendToGameText("🤔 你想要做什么, " + player.getName() + "?\n");
+            appendToGameText(" 1: 搜索房间\n 2: 移动到下一个房间\n 3: 检查状态\n 4: 查看背包\n");
+            appendToGameText("输入 1-4: ");
             waitingForInput = true;
             expectedInputType = "ROOM_ACTION";
             gameState.setCurrentEvent(gameEvent);
@@ -425,20 +425,23 @@ public class MainControllerNew implements Initializable {
             switch (choice) {
                 case 1 -> {
                     if (gameState.getRoomSearches() < 3) {
-                        appendToGameText("🔍 You search the room carefully...\n");
+//                        appendToGameText("🔍 You search the room carefully...\n");
+                        appendToGameText("🔍 你仔细地搜查了这个房间...\n");
                         gameState.incrementRoomSearches();
                         gameState.incrementRoom();
                         player.recordRoomExplored();
                         handleRoomEvent();
                     } else {
-                        appendToGameText("👀 You've searched enough. Better move on.\n");
+//                        appendToGameText("👀 You've searched enough. Better move on.\n");
+                        appendToGameText("👀 你已经搜查了很久了，最好继续前进。\n");
                         gameState.nextLevel();
                         player.setDungeonLevel(gameState.getLevel());
                         handleRoomEvent();
                     }
                 }
                 case 2 -> {
-                    appendToGameText("🚶 You move to the next room.\n");
+//                    appendToGameText("🚶 You move to the next room.\n");
+                    appendToGameText("🚶 你走进了下一个房间。\n");
                     gameState.nextLevel();
                     player.setDungeonLevel(gameState.getLevel());
                     handleRoomEvent();
@@ -449,12 +452,12 @@ public class MainControllerNew implements Initializable {
                 }
                 case 4 -> showInventory();
                 default -> {
-                    appendToGameText("Please enter 1, 2, 3, or 4: ");
+                    appendToGameText("请输入 1, 2, 3, or 4: ");
                     waitingForInput = true;
                 }
             }
         } catch (NumberFormatException e) {
-            appendToGameText("Please enter a valid number (1-4): ");
+            appendToGameText("请输入有效数字 (1-4): ");
             waitingForInput = true;
         }
     }
@@ -467,25 +470,25 @@ public class MainControllerNew implements Initializable {
                 // Find item
                 Item foundItem = Item.generateRandomItem(gameState.getLevel());
                 if (player.addItem(foundItem)) {
-                    appendToGameText("✨ You found " + foundItem.getDisplayName() + "!\n");
+                    appendToGameText("✨ 你找到了 " + foundItem.getDisplayName() + "!\n");
                     appendToGameText("📦 " + foundItem.getDescription() + "\n");
                 } else {
-                    appendToGameText("💼 Your inventory is full! You couldn't pick up " + foundItem.getName() + ".\n");
+                    appendToGameText("💼 你的背包已经满了！无法获取更多物品。 " + foundItem.getName() + ".\n");
                 }
             }
             case 1 -> {
                 // Health event
                 int healthGain = 10 + (int) (Math.random() * 20);
                 int actualHealing = player.heal(healthGain);
-                appendToGameText("❤️ You found a health spring! Restored " + actualHealing + " health.\n");
+                appendToGameText("❤️ 你找到了养生泉! 恢复了 " + actualHealing + " 生命值.\n");
             }
             case 2 -> {
                 // Experience event
                 int expGain = 20 + gameState.getLevel() * 5;
                 boolean leveledUp = player.gainExperience(expGain);
-                appendToGameText("⭐ You found ancient runes! Gained " + expGain + " experience.\n");
+                appendToGameText("⭐ 你找到了古老的符文! 获得了 " + expGain + " 经验.\n");
                 if (leveledUp) {
-                    appendToGameText("🎉 LEVEL UP! You feel stronger!\n");
+                    appendToGameText("🎉 等级提升! 你变得更强大了!\n");
                 }
             }
         }
@@ -497,22 +500,22 @@ public class MainControllerNew implements Initializable {
     
     private void encounterMonster() {
         // Create a monster based on current level
-        String[] monsterNames = {"Goblin", "Orc", "Cave Lurker", "Ghoul", "Shadow Beast"};
+        String[] monsterNames = {"地精", "兽人", "洞穴潜伏者", "食尸鬼", "暗影兽",};
         int index = Math.min(monsterNames.length - 1, gameState.getLevel() / 2);
         String monsterName = monsterNames[index];
         
         int baseHealth = 30 + (gameState.getLevel() * 10);
         int baseAttack = 5 + (gameState.getLevel() * 3);
         
-        currentMonster = new Monster(monsterName, baseHealth, baseAttack, "Slash");
+        currentMonster = new Monster(monsterName, baseHealth, baseAttack, "使用X");
         monsterHealth = currentMonster.getHealth();
         
-        appendToGameText("⚠️ A " + monsterName + " appears!\n");
-        appendToGameText("👹 Health: " + monsterHealth + " | Attack: " + currentMonster.getAttack() + "\n\n");
+        appendToGameText("⚠️ 一个 " + monsterName + " ，对你发起了攻击!\n");
+        appendToGameText("👹 生命值: " + monsterHealth + " | 攻击力: " + currentMonster.getAttack() + "\n\n");
         
-        appendToGameText("🤺 What will you do?\n");
-        appendToGameText(" 1: Attack\n 2: Try to run\n 3: Use item\n");
-        appendToGameText("Choose 1-3: ");
+        appendToGameText("🤺 你想怎么做?\n");
+        appendToGameText(" 1: 攻击\n 2: 跑路\n 3: 使用物品\n");
+        appendToGameText("输入 1-3: ");
         waitingForInput = true;
         expectedInputType = "MONSTER_ACTION";
     }
@@ -524,15 +527,15 @@ public class MainControllerNew implements Initializable {
                 case 1 -> startCombat();
                 case 2 -> {
                     if (Math.random() < 0.6) {
-                        appendToGameText("💨 You managed to escape to the next room!\n");
+                        appendToGameText("💨 逃跑成功，你跑到隔壁房间去了!\n");
                         gameState.nextLevel();
                         player.setDungeonLevel(gameState.getLevel());
                         continueGameplay();
                     } else {
-                        appendToGameText("❌ You failed to escape! The monster attacks!\n");
+                        appendToGameText("❌ 逃跑失败!怪物发起了攻击\n");
                         int damage = currentMonster.calculateDamage() / 2;
                         int actualDamage = player.takeDamage(damage);
-                        appendToGameText("💔 You lost " + actualDamage + " health!\n");
+                        appendToGameText("💔 你失去了 " + actualDamage + " 生命值!\n");
                         syncPlayerToGameState();
                         updateUI();
                         continueGameplay();
@@ -540,39 +543,39 @@ public class MainControllerNew implements Initializable {
                 }
                 case 3 -> {
                     if (player.getInventory().isEmpty()) {
-                        appendToGameText("🎒 Your inventory is empty! Choose another action.\n");
+                        appendToGameText("🎒 你的背包是空的! 选择其他行为。\n");
                         handleMonsterAction("0"); // Invalid choice to re-prompt
                     } else {
                         showInventory();
                     }
                 }
                 default -> {
-                    appendToGameText("Please enter 1, 2, or 3: ");
+                    appendToGameText("请输入 1, 2, or 3: ");
                     waitingForInput = true;
                 }
             }
         } catch (NumberFormatException e) {
-            appendToGameText("Please enter a valid number (1-3): ");
+            appendToGameText("请输入有效数字 (1-3): ");
             waitingForInput = true;
         }
     }
     
     private void startCombat() {
-        appendToGameText("⚔️ Combat begins!\n\n");
+        appendToGameText("⚔️ 战斗开始!\n\n");
         executeCombatRound();
     }
     
     private void executeCombatRound() {
         if (!currentMonster.isAlive()) {
-            appendToGameText("🏆 Victory! The " + currentMonster.getName() + " has been defeated!\n");
+            appendToGameText("🏆 胜利 " + currentMonster.getName() + " 已经被击败了!\n");
             
-            // Reward experience and potential level up
+            // Reward experience and potential 等级提升
             int expReward = 30 + (gameState.getLevel() * 10);
             boolean leveledUp = player.gainExperience(expReward);
-            appendToGameText("⭐ You gained " + expReward + " experience!\n");
+            appendToGameText("⭐ 你获得了 " + expReward + " 经验!\n");
             
             if (leveledUp) {
-                appendToGameText("🎉 LEVEL UP! You grow stronger!\n");
+                appendToGameText("🎉 等级提升! 你变得更强大了!\n");
             }
             
             // Record kill for achievements
@@ -589,7 +592,7 @@ public class MainControllerNew implements Initializable {
         }
         
         if (!player.isAlive()) {
-            appendToGameText("💀 You have been defeated...\n");
+            appendToGameText("💀 你被击败了...\n");
             showCredits();
             isGameRunning = false;
             return;
@@ -598,7 +601,7 @@ public class MainControllerNew implements Initializable {
         // Player attacks first
         int playerDamage = player.calculateDamage();
         currentMonster.takeDamage(playerDamage);
-        appendToGameText("⚔️ You deal " + playerDamage + " damage! Monster health: " + currentMonster.getHealth() + "\n");
+        appendToGameText("⚔️ 你造成了 " + playerDamage + " 伤害! 怪物生命值: " + currentMonster.getHealth() + "\n");
         
         // Check if monster is defeated
         if (!currentMonster.isAlive()) {
@@ -609,7 +612,7 @@ public class MainControllerNew implements Initializable {
         // Monster attacks back
         int monsterDamage = currentMonster.calculateDamage();
         int actualDamage = player.takeDamage(monsterDamage);
-        appendToGameText("💢 The " + currentMonster.getName() + " deals " + actualDamage + " damage! Your health: " + player.getHealth() + "\n");
+        appendToGameText("💢  " + currentMonster.getName() + " 造成了 " + actualDamage + " 伤害! 你剩余的生命值: " + player.getHealth() + "\n");
         
         syncPlayerToGameState();
         updateUI();
@@ -621,8 +624,8 @@ public class MainControllerNew implements Initializable {
         }
         
         // Continue combat
-        appendToGameText("\n🤺 Continue fighting? 1: Yes  2: Try to escape\n");
-        appendToGameText("Choose 1-2: ");
+        appendToGameText("\n🤺 是否继续战斗? 1: 是  2: 逃跑\n");
+        appendToGameText("输入 1-2: ");
         waitingForInput = true;
         expectedInputType = "COMBAT_ACTION";
     }
@@ -634,32 +637,32 @@ public class MainControllerNew implements Initializable {
                 case 1 -> executeCombatRound();
                 case 2 -> {
                     if (Math.random() < 0.4) {
-                        appendToGameText("💨 You successfully escaped from combat!\n");
+                        appendToGameText("💨 逃跑成功! 已经脱离战斗!\n");
                         continueGameplay();
                     } else {
-                        appendToGameText("❌ Escape failed! Combat continues!\n");
+                        appendToGameText("❌ 逃跑失败! 继续战斗!\n");
                         executeCombatRound();
                     }
                 }
                 default -> {
-                    appendToGameText("Please enter 1 or 2: ");
+                    appendToGameText("请输入 1 or 2: ");
                     waitingForInput = true;
                 }
             }
         } catch (NumberFormatException e) {
-            appendToGameText("Please enter a valid number (1-2): ");
+            appendToGameText("请输入有效数字 (1-2): ");
             waitingForInput = true;
         }
     }
     
     private void handleInventoryAction(String input) {
         try {
-            if (input.equalsIgnoreCase("back") || input.equalsIgnoreCase("exit")) {
+            if (input.equalsIgnoreCase("back") || input.equalsIgnoreCase("exit") || input.equalsIgnoreCase("返回")) {
                 if (currentMonster != null && currentMonster.isAlive()) {
                     // Return to monster encounter
-                    appendToGameText("\n🤺 Back to the encounter!\n");
-                    appendToGameText(" 1: Attack\n 2: Try to run\n 3: Use item\n");
-                    appendToGameText("Choose 1-3: ");
+                    appendToGameText("\n🤺 返回战斗页面!\n");
+                    appendToGameText(" 1: 攻击\n 2: 尝试逃跑\n 3: 使用物品\n");
+                    appendToGameText("输入 1-3: ");
                     waitingForInput = true;
                     expectedInputType = "MONSTER_ACTION";
                 } else {
@@ -672,17 +675,17 @@ public class MainControllerNew implements Initializable {
             List<Item> inventory = player.getInventory();
             
             if (itemIndex < 0 || itemIndex >= inventory.size()) {
-                appendToGameText("Invalid item number. Try again or type 'back': ");
+                appendToGameText("无效的参数， 请重新输入 '返回': ");
                 waitingForInput = true;
                 return;
             }
             
             Item selectedItem = inventory.get(itemIndex);
-            appendToGameText("\n📦 Using " + selectedItem.getName() + "...\n");
+            appendToGameText("\n📦 使用了 " + selectedItem.getName() + "...\n");
             if (player.useItem(selectedItem.getName())) {
-                appendToGameText("✅ Item used successfully!\n");
+                appendToGameText("✅ 物品使用成功!\n");
             } else {
-                appendToGameText("❌ Could not use item.\n");
+                appendToGameText("❌ 无法使用这个物品.\n");
             }
             
             syncPlayerToGameState();
@@ -692,9 +695,9 @@ public class MainControllerNew implements Initializable {
             PauseTransition pause = new PauseTransition(Duration.seconds(1.5));
             if (currentMonster != null && currentMonster.isAlive()) {
                 pause.setOnFinished(e -> {
-                    appendToGameText("\n🤺 Back to the encounter!\n");
-                    appendToGameText(" 1: Attack\n 2: Try to run\n 3: Use item\n");
-                    appendToGameText("Choose 1-3: ");
+                    appendToGameText("\n🤺 返回到战斗页面!\n");
+                    appendToGameText(" 1: 攻击\n 2: 尝试逃跑\n 3: 使用物品\n");
+                    appendToGameText("输入 1-3: ");
                     waitingForInput = true;
                     expectedInputType = "MONSTER_ACTION";
                 });
@@ -704,7 +707,7 @@ public class MainControllerNew implements Initializable {
             pause.play();
             
         } catch (NumberFormatException e) {
-            appendToGameText("Please enter a valid item number or 'back': ");
+            appendToGameText("请输入一个物品编号或'返回': ");
             waitingForInput = true;
         }
     }
@@ -713,7 +716,7 @@ public class MainControllerNew implements Initializable {
         appendToGameText("\n" + player.getInventoryString() + "\n");
         
         if (!player.getInventory().isEmpty()) {
-            appendToGameText("\n🎯 Enter item number to use, or 'back' to return: ");
+            appendToGameText("\n🎯 输入需要使用的物品编号, 或 '返回' 退出背包: ");
             waitingForInput = true;
             expectedInputType = "INVENTORY_ACTION";
         } else {
@@ -721,9 +724,9 @@ public class MainControllerNew implements Initializable {
             PauseTransition pause = new PauseTransition(Duration.seconds(2));
             if (currentMonster != null && currentMonster.isAlive()) {
                 pause.setOnFinished(e -> {
-                    appendToGameText("\n🤺 Back to the encounter!\n");
-                    appendToGameText(" 1: Attack\n 2: Try to run\n 3: Use item\n");
-                    appendToGameText("Choose 1-3: ");
+                    appendToGameText("\n🤺 返回到战斗页面!\n");
+                    appendToGameText(" 1: 攻击\n 2: 尝试逃跑\n 3: 使用物品\n");
+                    appendToGameText("输入 1-3: ");
                     waitingForInput = true;
                     expectedInputType = "MONSTER_ACTION";
                 });
@@ -735,23 +738,24 @@ public class MainControllerNew implements Initializable {
     }
     
     private void displayPlayerStats() {
-        appendToGameText("\n═══ Player Stats ═══\n");
-        appendToGameText("❤️ Health: " + player.getHealth() + "/" + player.getMaxHealth() + "\n");
-        appendToGameText("🛡️ Defense: " + player.getDefense() + "\n");
-        appendToGameText("⚔️ Attack: " + player.getAttack() + "\n");
-        appendToGameText("📈 Level: " + player.getLevel() + "\n");
-        appendToGameText("⭐ Experience: " + player.getExperience() + "/" + player.getExperienceToNext() + "\n\n");
+        appendToGameText("\n═══角色状态 ═══\n");
+        appendToGameText("❤️ 健康值: " + player.getHealth() + "/" + player.getMaxHealth() + "\n");
+        appendToGameText("🛡️ 防御力: " + player.getDefense() + "\n");
+        appendToGameText("⚔️ 攻击力: " + player.getAttack() + "\n");
+        appendToGameText("📈 等级: " + player.getLevel() + "\n");
+        appendToGameText("⭐ 经验: " + player.getExperience() + "/" + player.getExperienceToNext() + "\n\n");
     }
     
     private void showCredits() {
         appendToGameText("\n═══ CREDITS ═══\n");
-        appendToGameText("🎮 Game Developer: Abdul Fornah\n");
-        appendToGameText("🛠️ Built with: Java + JavaFX\n");
+        appendToGameText("🎮 游戏开发者: Abdul Fornah\n");
+        appendToGameText("🌍 游戏翻译: Fengyu\n");
+        appendToGameText("🛠️ 项目技术: Java + JavaFX\n");
         appendToGameText("🎨 Enhanced UI & Complete RPG System\n");
-        appendToGameText("🏆 Thank you for playing!\n\n");
+        appendToGameText("🏆 感谢你的游玩!\n\n");
         
         if (!player.getAchievements().isEmpty()) {
-            appendToGameText("🏅 Your Achievements:\n");
+            appendToGameText("🏅 你的成就:\n");
             for (String achievement : player.getAchievements()) {
                 appendToGameText("   ★ " + achievement + "\n");
             }
@@ -774,22 +778,22 @@ public class MainControllerNew implements Initializable {
     
     private void updateUI() {
         if (player != null) {
-            healthLabel.setText("❤ Health: " + player.getHealth());
-            defenseLabel.setText("🛡 Defense: " + player.getDefense());
-            attackLabel.setText("⚔ Attack: " + player.getAttack());
-            levelLabel.setText("📈 Level: " + player.getLevel());
+            healthLabel.setText("❤ 生命值: " + player.getHealth());
+            defenseLabel.setText("🛡 防御力: " + player.getDefense());
+            attackLabel.setText("⚔ 攻击力: " + player.getAttack());
+            levelLabel.setText("📈 等级: " + player.getLevel());
             
-            // Add visual feedback for low health
+            // Add visual feedback for low health  低血量反馈
             if (player.getHealth() <= player.getMaxHealth() * 0.25) {
                 healthLabel.getStyleClass().add("low-health");
             } else {
                 healthLabel.getStyleClass().remove("low-health");
             }
         } else {
-            healthLabel.setText("❤ Health: " + gameState.getHealth());
-            defenseLabel.setText("🛡 Defense: " + gameState.getDefense());
-            attackLabel.setText("⚔ Attack: " + gameState.getAttack());
-            levelLabel.setText("📈 Level: " + gameState.getLevel());
+            healthLabel.setText("❤ 生命值: " + gameState.getHealth());
+            defenseLabel.setText("🛡 防御力: " + gameState.getDefense());
+            attackLabel.setText("⚔ 攻击力: " + gameState.getAttack());
+            levelLabel.setText("📈 等级: " + gameState.getLevel());
         }
     }
     
